@@ -5,7 +5,7 @@
 ### 1. Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/neuroalign-ai
+git clone https://github.com/staceynik/neuroalign-ai
 cd neuroalign-ai
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate

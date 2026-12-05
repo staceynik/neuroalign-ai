@@ -8,7 +8,9 @@ Note: uses langchain_community.vectorstores.Chroma (not langchain_chroma,
 which is a separate package that may not be installed).
 """
 
+import logging
 from pathlib import Path
+
 from langchain_community.vectorstores import Chroma
 from langchain_openai import OpenAIEmbeddings
 from langchain_core.documents import Document
@@ -16,6 +18,7 @@ from langchain_core.documents import Document
 
 PERSIST_DIR = str(Path(__file__).parent.parent.parent / "data" / "chroma")
 COLLECTION  = "neuroalign_memory"
+logger = logging.getLogger(__name__)
 
 
 def _get_store() -> Chroma:
@@ -43,5 +46,5 @@ def save_memory(text: str, metadata: dict | None = None) -> None:
         store = _get_store()
         doc   = Document(page_content=text, metadata=metadata or {})
         store.add_documents([doc])
-    except Exception as e:
-        print(f"[NeuroAlign] Memory save failed: {e}")
+    except Exception:
+        logger.exception("Failed to save personalization memory")

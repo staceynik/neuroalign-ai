@@ -7,12 +7,12 @@ through a multi-agent AI pipeline.
 The project is not a diagnostic tool. Users choose support modes, not clinical
 labels.
 
-## Support Modes
+## Support modes
 
-- **Attention Support**: short summary, action checklist, priorities, reduced noise.
-- **Reading Support**: shorter sentences, visual spacing, TTS-ready chunks.
-- **Explicit Structure**: facts, assumptions, rules, IF/THEN logic, tables.
-- **Numerical Reasoning**: numerical data explained with analogies and chart-ready JSON.
+- **Attention support** — concise summaries, action checklists, priorities, and reduced noise.
+- **Reading support** — shorter sentences, visual spacing, and text suitable for text-to-speech.
+- **Explicit structure** — facts, assumptions, rules, conditional logic, and tables.
+- **Numerical reasoning** — numerical data explained with analogies and chart-ready JSON.
 
 ## Architecture
 
@@ -24,46 +24,39 @@ Streamlit UI          FastAPI / n8n
              |
        LangGraph Pipeline
              |
- Profiler -> Analyzer -> Transformer -> Visualizer
+ Profiler → Analyzer → Transformer → Visualizer
              |
-  Markdown / Mermaid / Metrics / Cost Summary
+ Markdown / Infographic / Metrics / Cost Summary
 ```
 
-## Data Layers
+## Data layers
 
 NeuroAlign AI separates personalization memory from research data.
 
 - **ChromaDB** stores local preference summaries only when memory consent is enabled.
-- **SQLite research database** stores anonymous research rows only after explicit research consent and feedback submission.
-- The original text is not stored in the research dataset.
+- **SQLite research database** stores anonymous research rows after explicit research consent and feedback submission.
+- Original text is not stored in the research dataset.
 - Cost logs are stored separately and do not include raw user text.
 
-## Cost Tracking
+## Cost tracking
 
 The app tracks token usage and estimated API cost per LLM agent call using a
-LangChain callback.
+LangChain callback. Tracked fields include agent and model names, input and output
+tokens, total tokens, and estimated cost in USD.
 
-Tracked fields include:
+## Local setup
 
-- agent name;
-- model name;
-- input tokens;
-- output tokens;
-- total tokens;
-- estimated cost in USD.
-
-## Local Setup
+Create and activate a virtual environment, then install the dependencies:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
 ```
 
-Add your API key to `.env`:
+Create a `.env` file in the project root and add your API key:
 
-```bash
+```dotenv
 OPENAI_API_KEY=your_key_here
 ```
 
@@ -79,23 +72,14 @@ Run the FastAPI server:
 uvicorn api:app --reload --port 8000
 ```
 
-Open API docs:
+Open the interactive API documentation at <http://localhost:8000/docs>.
 
-```text
-http://localhost:8000/docs
-```
-
-## n8n Integration
+## n8n integration
 
 The FastAPI layer exposes the same multi-agent pipeline for automation workflows.
+The main endpoint is `POST /transform`.
 
-Main endpoint:
-
-```http
-POST /transform
-```
-
-Example payload:
+Example request:
 
 ```json
 {
@@ -109,26 +93,20 @@ Example payload:
 }
 ```
 
-The included `n8n_workflow.json` can be imported into n8n as a starter workflow.
+Import `n8n_workflow.json` into n8n as a starter workflow. The API also provides
+`POST /webhook/n8n` for n8n Webhook node compatibility.
 
-## Research Framing
+## Research framing
 
-This project can support exploratory analysis of readability proxies before and
+The project can support exploratory analysis of readability proxies before and
 after AI transformation, including sentence length, Flesch Reading Ease, grade
 level, Gunning Fog Index, user-rated usefulness, and selected support mode.
+These metrics are readability proxies, not direct clinical measures of cognitive
+load.
 
-These metrics are treated as readability proxies, not direct clinical measures
-of cognitive load.
+## Project status
 
-## Project Status
-
-Current status: MVP stabilization.
-
-Immediate next steps:
-
-- run a local Streamlit smoke test;
-- run a FastAPI `/transform` smoke test;
-- verify n8n workflow compatibility;
-- refine prompts and Italian thesis framing;
-- add screenshots or demo GIF for the portfolio.
-
+Current status: MVP stabilization. Suggested next steps are to run local
+Streamlit and FastAPI smoke tests, verify n8n workflow compatibility, refine the
+prompts and Italian thesis framing, and add screenshots or a demo GIF for the
+portfolio.

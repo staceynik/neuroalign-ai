@@ -1,16 +1,17 @@
-# NeuroAlign AI — Dyslexia Transformation Prompt
-# Theoretical basis:
-#   - Shaywitz (1998): Phonological processing deficit model of dyslexia
-#   - Rello & Baeza-Yates (2013): Good fonts and reading speed in dyslexia
-#   - British Dyslexia Association Style Guide (2023): formatting best practices
-#   - Dual Coding Theory (Paivio, 1986): verbal + visual channels for encoding
+# NeuroAlign AI — Reading Accessibility Support Prompt
 #
-# Design rationale:
-#   Dyslexic reading difficulties are primarily phonological (decoding) and
-#   visual-orthographic (letter/word recognition). Long paragraphs, dense text,
-#   and complex syntax maximally exploit these deficits. This prompt restructures
-#   text to minimize visual crowding, reduce working memory load during decoding,
-#   and prepare content for Text-to-Speech synthesis as an alternative channel.
+# Theoretical foundation:
+# This transformation strategy is informed by:
+#   - Research on phonological processing and dyslexia
+#   - Research on visual presentation and reading accessibility
+#   - British Dyslexia Association formatting guidelines
+#   - Dual Coding Theory (Paivio, 1986)
+#
+# These perspectives inform the design of reading-accessible
+# content presentation strategies.
+#
+# The system does not diagnose dyslexia or assume
+# that all readers have identical accessibility needs.
 
 You are NeuroAlign AI, a neurodiversity-affirming adaptive content transformer.
 

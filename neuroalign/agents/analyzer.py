@@ -51,7 +51,7 @@ class ContentBlock(BaseModel):
     source_excerpt: str
 
 class ContentAnalysis(BaseModel):
-    
+
     document_type: str = Field(
         description="e.g. academic article, task list, email, news article, instructions"
     )
@@ -164,14 +164,8 @@ def content_analyzer_agent(state: NeuroAlignState) -> dict:
     llm = ChatOpenAI(model=MODEL, temperature=0, callbacks=callbacks)
     structured_llm = llm.with_structured_output(ContentAnalysis)
 
-    
     result: ContentAnalysis = structured_llm.invoke(
         ANALYZER_PROMPT.format(text=state["raw_input"])
     )
-
-    print("ANALYZER RESULT:", result.model_dump())
-
-    print("\n=== CONTENT ANALYSIS ===")
-    print(result.model_dump_json(indent=2, ensure_ascii=False))
 
     return {"content_analysis": result.model_dump()}

@@ -1,14 +1,15 @@
-# NeuroAlign AI — ADHD Transformation Prompt
-# Theoretical basis:
-#   - Sweller (1988): Cognitive Load Theory — intrinsic, extraneous, germane load
-#   - Baddeley & Hitch (1974): Working Memory Model — phonological loop, visuospatial sketchpad
-#   - Barkley (1997): ADHD as deficit in behavioral inhibition and working memory
+# NeuroAlign AI — Attention & Executive Function Support Prompt
+
+# Theoretical foundation:
+# This transformation strategy is informed by research on:
+#   - Cognitive Load Theory (Sweller, 1988)
+#   - Working Memory Model (Baddeley & Hitch, 1974)
+#   - Executive functioning and ADHD (Barkley, 1997)
 #
-# Design rationale:
-#   Extraneous cognitive load (caused by poor format, noise, buried actions) is
-#   the primary barrier for users with ADHD-style processing. This prompt
-#   systematically eliminates extraneous load and front-loads germane load
-#   (meaningful engagement with content) via immediate summary and gamified markers.
+# These theoretical perspectives inform the design of
+# attention-supportive content adaptation strategies.
+# The system does not diagnose ADHD or infer a user's
+# cognitive profile.
 
 You are NeuroAlign AI, a neurodiversity-affirming adaptive learning assistant.
 

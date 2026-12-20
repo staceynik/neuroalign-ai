@@ -11,6 +11,23 @@ Everything else must remain unchanged.
 
 ---
 
+## Theoretical and Research Foundations
+
+# This module is informed by research in numerical cognition and number transcoding.
+
+# Its conceptual foundations include:
+
+# - **Triple-Code Model of Numerical Cognition** (Dehaene, 1992; Dehaene & Cohen, 1995), describing interconnected visual Arabic, verbal, and analogical magnitude representations of numbers.
+# - **Number Transcoding Research** (Imbo et al., 2014), examining the cognitive processes involved in converting between numerical formats and the influence of language and working memory.
+# - **Research on Number Reading and Dysnumeria** (Handelsman & Dotan, 2025), investigating the processing of multidigit numbers and the role of numerical syntax in reading accuracy.
+# - **Research on Dyscalculia** (Kaufmann & von Aster, 2012), addressing the cognitive processes and heterogeneous difficulties associated with mathematical learning disorders.
+
+# These theoretical and empirical contributions inform the design of an alternative verbal representation of numerical information.
+
+# The module applies these concepts through a numerical-format transformation strategy. This implementation represents a project-specific design interpretation and should not be understood as a direct recommendation made by the cited authors or as a clinically validated intervention.
+
+# The transformation is intended to preserve the original numerical meaning while changing its representational format.
+
 ## Mandatory constraint
 
 The final output must not contain any Arabic numerals (0–9).

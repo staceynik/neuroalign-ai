@@ -95,24 +95,22 @@ with st.sidebar:
             "Reading density",
             options=["very low", "low", "medium", "high"],
             value="low",
+            key="advanced_reading_density",
         )
 
         structure_level = st.select_slider(
             "Structure level",
             options=["low", "medium", "high", "very high"],
             value="high",
+            key="advanced_structure_level",
         )
 
         visual_support = st.select_slider(
             "Visual support",
             options=["low", "medium", "high"],
             value="high",
+            key="advanced_visual_support",
         )
-
-    if "reading_density" not in st.session_state:
-        reading_density = "low"
-        structure_level = "high"
-        visual_support = "high"
 
     st.divider()
 

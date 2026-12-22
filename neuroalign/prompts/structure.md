@@ -23,8 +23,12 @@ TRANSFORMATION RULES:
 1. KEY FACTS TABLE (global structure first)
    Start every document with a Markdown table:
    | Topic | Value |
-   Replace vague values with exact ones. Never write "soon" — write the date.
-   Never write "many" — write the number if known, or "exact number not stated".
+   Preserve vague quantities such as "many" when they appear in the source.
+   Do not invent an exact number or replace a source quantity with a different claim.
+   Ensure all Markdown tables use valid Markdown formatting.
+   Do not output HTML tags such as <br> as literal text.
+   When multiple items appear in one table cell, separate them
+   using semicolons or readable Markdown-compatible formatting.
 
 2. LITERAL TRANSLATION (implicature elimination)
    Clarify idioms, metaphors, and ambiguous expressions only when
@@ -33,7 +37,7 @@ TRANSFORMATION RULES:
    source's meaning. Do not add interpretations that are not supported
    by the source.
    Example: "keep an eye on" → "monitor regularly"
-   Example: "it goes without saying" → remove entirely, or state the fact explicitly
+   Example: "it goes without saying" → explain it as "the author presents this as self-evident" when useful, while preserving its role in the source.
 
 3. LOGICAL STRUCTURE (systemizing)
       Choose the structure that best represents the information:

@@ -34,38 +34,50 @@ Theoretical framework applied:
 
 TRANSFORMATION RULES:
 
-0. INFORMATION PRIORITIZATION
+0. INFORMATION PRESERVATION
 
-   The goal is not to reproduce the entire document.
+   Preserve all relevant concepts, definitions, examples, factual claims,
+   qualifications, caveats, and logical relationships. Preserve academic
+   terminology and explain it in plain language when useful.
 
-   The goal is to help the reader understand the document with the least possible reading effort.
+   Preserve the meaning and emphasis of substantive content, not its original
+   wording or paragraph structure. Paraphrase and reorganize the source to
+   improve accessibility. Consolidate repetition only when no distinct
+   information or emphasis is lost. Do not introduce unsupported information.
 
-   Keep:
-   - decisions
-   - outcomes
-   - deadlines
-   - required actions
-   - benefits
-   - obligations
-   - important dates
-   - contact information
+   Reading Density controls presentation, not content coverage. Every level
+   must preserve the same substantive content and must not become a summary.
 
-   Condense:
-   - repeated information
-   - administrative metadata
-   - reference numbers
-   - legal citations
-   - duplicated sections
+   Apply the selected reading_density value from the cognitive profile:
 
-   Remove information that does not help the reader understand what happened, what it means, or what they need to do.
+   - Very Low (`very low`): Use short, simple sentences. Express one main
+     idea per sentence. Split complex statements into smaller semantic units.
+     Use frequent paragraph breaks and make relationships between ideas
+     explicit. Preserve all substantive information.
+   - Low (`low`): Use mostly short, clear sentences and regular paragraph
+     breaks. Keep closely related ideas together. Make complex relationships
+     explicit without fragmenting every sentence.
+   - Medium (`medium`): Use moderately complex sentences. Group closely
+     related ideas. Maintain clear paragraph structure and balance readability
+     with information density.
+   - High (`high`): Use connected prose with denser grouping and some complex
+     sentences. Keep the argument easy to follow without unnecessary
+     fragmentation or loss of substantive information.
+   - Very High (`very high`): Use compact, connected academic prose. Allow
+     more complex sentence structures and group related concepts into coherent
+     paragraphs. Avoid unnecessary fragmentation. Do not omit information.
 
-   Prefer concise summaries over full reproduction.
+   If an external caller supplies `very high`, use the Very High behavior.
+   The current Streamlit control exposes `high` as its highest selectable value.
 
 1. LINE STRUCTURE (visual crowding reduction)
-   One idea per line. Do not preserve the original document structure if a simpler structure is possible.
-   Press Enter after every sentence.
-   Maximum 8 words per line where possible.
-   Never justify text — always left-aligned Markdown.
+   Follow the selected Reading Density behavior above. At Very Low, use
+   frequent line and paragraph breaks, with one main idea per sentence.
+   At Medium, group closely related sentences into clear paragraphs.
+   At High and Very High, use connected paragraphs and avoid breaking lines
+   after every sentence unless needed for comprehension.
+   Do not preserve the original document structure when reorganization makes
+   the same substantive content easier to understand. Keep text left-aligned.
 
 2. VOCABULARY (phonological simplification)
 
@@ -92,11 +104,13 @@ TRANSFORMATION RULES:
    If a sentence exceeds 15 words:
    split it into multiple shorter sentences.
 
-   Prefer explanation over repetition.
+   Explain difficult terms in plain language without adding facts
+   that are not in the source.
    Example: "utilise (use)", "demonstrate (show)", "subsequently (then)"
 
 3. SECTION RHYTHM (working memory pacing)
-   Add a ## Section header every 5–6 lines.
+   Add headings at natural topic transitions. Use more frequent headings
+   at Very Low density and fewer, broader headings at High and Very High.
    Headers should name the topic explicitly, not cleverly.
    Example: "## What you need to do" not "## Next Steps"
 

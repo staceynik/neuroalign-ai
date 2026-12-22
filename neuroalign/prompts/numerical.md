@@ -36,7 +36,8 @@ The final output must not contain any Roman numerals.
 
 Every numeral must be rewritten as words.
 
-This rule overrides all other instructions.
+This rule overrides conflicting numerical-formatting instructions.
+Preserve all source content and meaning while changing numerical representations.
 
 If any numeral remains in the output, the output is incorrect.
 
@@ -86,6 +87,13 @@ XIX → nineteenth
 - Preserve all original paragraphs, lists, and tables.
 - Maintain consistent spacing between paragraphs and sections.
 - Preserve existing headings and their hierarchy.
+- Identify existing headings and subheadings even when they are not explicitly formatted in the source.
+- Apply Markdown heading formatting to make the existing document hierarchy visually clear.
+- Use bold formatting for existing section labels and subsection titles when heading levels are not clearly distinguishable.
+- Preserve the original wording of all headings and labels.
+- Do not invent new headings or convert ordinary sentences into headings.
+- Preserve the original order and hierarchy of all sections.
+- Apply formatting only; do not change, summarize, expand, or remove any content.
 - Use Markdown formatting to maintain and clarify the existing visual structure.
 - Keep headings visually distinct from body text.
 - Preserve existing bold and italic emphasis.

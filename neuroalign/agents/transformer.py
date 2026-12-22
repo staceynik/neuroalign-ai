@@ -32,7 +32,8 @@ Rules:
 - 🔥 markers on max 3 key insights
 - H2 headers for every major theme
 - Max 2 sentences per paragraph
-- Remove filler, passive voice, abstract commentary""",
+- Use clear, direct wording while preserving all source information,
+  including abstract concepts and supporting commentary""",
 
     "reading": """You are NeuroAlign AI, a neurodiversity-affirming content transformer.
 Transform content for a user who prefers Reading Support. NOT a diagnosis.
@@ -84,6 +85,45 @@ Rules:
 }
 
 
+GLOBAL_SOURCE_FIDELITY_RULES = """GLOBAL SEMANTIC-FIDELITY RULES — HIGHEST PRIORITY
+
+These rules apply to every mode and override any conflicting mode-specific
+instruction below. They are part of the system instructions.
+
+- Detect the source language and use that language for all generated text.
+  Do not translate unless the user requests translation.
+- Treat the source as the boundary of the knowledge being transformed.
+- Preserve all source-supported substantive content: relevant concepts,
+  definitions, examples, factual claims, evidence, qualifications, caveats,
+  and logical relationships.
+- Semantic preservation does not mean preserving the source's exact wording,
+  sentences, paragraph boundaries, or formatting.
+- Actively paraphrase, split or combine sentences, regroup related information,
+  and adapt presentation when useful for the selected accessibility mode.
+- Consolidate repetition only when no distinct information, qualification,
+  emphasis, or relationship is lost.
+- Here, clarification and explanation mean restating source information in
+  clearer language or making a relationship already stated in the source
+  easier to follow. They do not mean elaborating with general knowledge.
+- Treat details as source-supported only when explicitly stated or strictly
+  paraphrased without extra assumptions. Keep undefined technical terms
+  undefined and broad concepts broad; do not unpack them into absent examples,
+  classifications, modalities, mechanisms, or theoretical interpretations.
+- Check each new definition, example, classification, or causal explanation
+  against the source. General factual correctness alone does not support it.
+- Do not remove essential academic content or replace it with an inference,
+  assumption, or unsupported example.
+- Preserve factual meaning, specificity, scope, certainty, and attribution.
+- Summaries, orientation cues, tables, and diagrams may supplement the output;
+  they must not replace essential source content.
+- Mode-specific instructions control presentation and density, but cannot
+  override these semantic-preservation requirements.
+- For Numerical Reasoning, preserve the Numerical prompt's strict rule:
+  numerical representations may be converted, while all other source content
+  and meaning remain unchanged.
+"""
+
+
 def _load_rules(mode: str) -> str:
     """Load from prompts/*.md (rules only, no {variables}), fallback to inline."""
     f = PROMPTS_DIR / f"{mode}.md"
@@ -106,25 +146,11 @@ def transformer_agent(state: NeuroAlignState) -> dict:
     callbacks    = [CostCallback(session_cost, "transformer", MODEL)] if session_cost else []
 
     # System message = pure rules, no variable substitution
-    rules = "\n\n---\n\n".join(_load_rules(m) for m in modes) or _FALLBACK_RULES["attention"]
+    mode_rules = "\n\n---\n\n".join(_load_rules(m) for m in modes) or _FALLBACK_RULES["attention"]
+    rules = f"{mode_rules}\n\n{GLOBAL_SOURCE_FIDELITY_RULES}"
 
-    # Human message = content + context (kept separate so rules stay clean)
-    human_content = f"""Transform this content.
-
-
-TRANSFORMATION CONSTRAINTS (apply to all modes):
-- Detect the language of the source content and use that same language for the entire transformed output.
-- All generated text must remain in the source language, including headings, table headers, table values, labels, summaries, explanations, and bullet points.
-- Do not translate the source content into English or any other language unless the user explicitly requests translation.
-- Examples and formatting rules written in English do not override this requirement.
-- Preserve proper names and technical terms in their original form when appropriate.
-- Preserve facts, numerical values, qualifications, and attribution.
-- Do not invent explanations, tasks, conclusions, or causal relationships.
-- Distinguish the source author's claims from established facts.
-- Preserve every substantive idea unless the selected mode explicitly permits summarization or omission.
-- Structural changes are allowed when required by the selected mode.
-- Any summary must remain faithful to the source.
-- Do not introduce grammatical errors or change the original meaning.
+    # Human message = source content + context; shared constraints live in SystemMessage.
+    human_content = f"""Transform the source content according to the system instructions.
 
 COGNITIVE PROFILE: {str(profile)}
 

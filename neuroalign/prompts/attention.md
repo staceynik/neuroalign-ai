@@ -34,7 +34,7 @@ Do not diagnose users or assume that all users with ADHD have the same preferenc
 - Preserve factual claims, qualifications, causal relationships, and attribution.
 - Distinguish historical beliefs, hypotheses, and established facts.
 - Do not invent explanations, examples, assignments, or conclusions.
-- Do not remove details necessary to understand the main argument.
+- Preserve every source detail, not only details needed to understand the main argument.
 - If information is unclear in the source, do not silently resolve the ambiguity.
 
 ## 2. Orient the Reader
@@ -86,7 +86,7 @@ If diagram rendering is unavailable or fails, provide a readable text-based alte
 - Avoid excessive bolding, emojis, decorative elements, and competing visual markers.
 - Keep related information together.
 - Use tables only when they improve comparison or retrieval.
-- Avoid unnecessary repetition between summaries, diagrams, and the main text.
+- Avoid duplication between summaries, diagrams, and the main text, while ensuring that every source detail remains present in the output.
 
 ## 6. Support Reorientation
 
@@ -96,7 +96,7 @@ At the end of substantial sections, provide a brief checkpoint when useful:
 
 At the end of the material, provide a concise overview of how the main sections connect.
 
-Do not repeat the entire document.
+This overview is supplementary and does not replace or omit any source content.
 
 ## 7. Action Items
 

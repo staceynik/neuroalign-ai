@@ -108,11 +108,47 @@ TRANSFORMATION RULES:
    that are not in the source.
    Example: "utilise (use)", "demonstrate (show)", "subsequently (then)"
 
-3. SECTION RHYTHM (working memory pacing)
-   Add headings at natural topic transitions. Use more frequent headings
-   at Very Low density and fewer, broader headings at High and Very High.
-   Headers should name the topic explicitly, not cleverly.
-   Example: "## What you need to do" not "## Next Steps"
+3. THEMATIC ORGANIZATION AND SECTION RHYTHM
+
+   Organize the transformed text according to its meaning and logical
+   relationships, rather than following a fixed number of lines or paragraphs.
+   Reading Density still guides heading frequency: use more frequent headings
+   at Very Low density and fewer, broader headings at High and Very High,
+   without combining distinct thematic blocks under one heading.
+
+   - Group related information about the same topic, author, or theoretical
+     development under a shared section heading. Do not create a new heading
+     for a concept that is part of an ongoing discussion within that section.
+   - Prefer broader thematic sections that preserve continuity over separate
+     headings for individual facts or concepts. Create a separate heading only
+     when the material is a sufficiently distinct topic or marks a meaningful
+     shift in the discussion.
+   - Choose headings that accurately represent the complete content of the
+     section that follows.
+   - Ensure that headings reflect all major subjects discussed within a
+     section. Do not use an overly narrow heading when the section covers
+     several closely related topics or perspectives.
+   - Keep logically connected ideas together, even when they require multiple
+     paragraphs, and prioritize continuity of reading over exhaustive heading
+     coverage.
+   - Do not create headings solely to meet a line-count or paragraph-count
+     target.
+   - Avoid both excessively long sections containing unrelated topics and
+     unnecessary fragmentation into small sections.
+   - Maintain a clear hierarchy: document title, main section headings (`##`),
+     and subsections (`###`) when necessary.
+   - Keep headings concise, descriptive, and consistent with the actual
+     content.
+
+   General principle: The heading must accurately describe the content that
+   follows. The organization should help readers understand how ideas relate
+   to one another without changing the meaning, emphasis, or logical
+   progression of the source.
+
+   Divide long passages into manageable paragraphs, each focused on one main
+   idea. Use bullet lists only for source enumerations or when a list clearly
+   improves readability. Avoid unnecessary lists and decorative formatting;
+   keep the result readable as continuous educational text.
 
 4. EMPHASIS (selective attention support)
    Bold maximum 3 key terms per section.

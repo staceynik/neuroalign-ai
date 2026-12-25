@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f8ff"/><stop offset="1" stop-color="#edf4f5"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1c3450" flood-opacity=".12"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56718a"/></marker>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#17324d}
+      .title{font-size:34px;font-weight:750}.subtitle{font-size:17px;fill:#587086}
+      .h{font-size:20px;font-weight:700}.body{font-size:15px}.small{font-size:13px;fill:#536b80}.tag{font-size:12px;font-weight:700;letter-spacing:.4px}
+      .box{filter:url(#shadow);stroke-width:1.5}.line{stroke:#6a8298;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#94a9b9;stroke-width:2;stroke-dasharray:7 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="1080" fill="url(#bg)"/>
+  <text x="70" y="72" class="title">NeuroAlign AI — struttura dell’applicazione</text>
+  <text x="72" y="105" class="subtitle">Dalle preferenze della persona al contenuto adattato e ai servizi collegati</text>
+
+  <rect x="70" y="150" width="235" height="115" rx="18" fill="#fff" stroke="#b8cbe0" class="box"/>
+  <text x="95" y="184" class="tag">PERSONA</text>
+  <text x="95" y="216" class="h">Inserisce il testo</text>
+  <text x="95" y="240" class="small">e sceglie modalità e preferenze</text>
+
+  <rect x="365" y="150" width="260" height="115" rx="18" fill="#fff" stroke="#b8cbe0" class="box"/>
+  <text x="390" y="184" class="tag">PUNTI DI ACCESSO</text>
+  <text x="390" y="216" class="h">Interfaccia e servizio</text>
+  <text x="390" y="240" class="small">applicazione web · API</text>
+  <path d="M305 207H365" class="line"/>
+
+  <rect x="685" y="150" width="300" height="115" rx="18" fill="#fff" stroke="#9db7ca" class="box"/>
+  <text x="710" y="184" class="tag">ORCHESTRAZIONE</text>
+  <text x="710" y="216" class="h">Gestione del processo</text>
+  <text x="710" y="240" class="small">riceve testo, modalità e impostazioni</text>
+  <path d="M625 207H685" class="line"/>
+
+  <rect x="1045" y="150" width="470" height="115" rx="18" fill="#fff" stroke="#b8cbe0" class="box"/>
+  <text x="1070" y="184" class="tag">SERVIZIO FACOLTATIVO</text>
+  <text x="1070" y="216" class="h">Memoria personale</text>
+  <text x="1070" y="240" class="small">utilizzata e aggiornata solo con il consenso</text>
+  <path d="M985 207H1045" class="dash"/>
+
+  <rect x="70" y="315" width="1460" height="465" rx="26" fill="#fff" fill-opacity=".58" stroke="#c6d5df" stroke-width="1.5"/>
+  <text x="100" y="355" class="tag">PROCESSO DI ADATTAMENTO DEI CONTENUTI</text>
+  <path d="M835 265V292H205V420" class="line"/>
+
+  <rect x="105" y="405" width="275" height="235" rx="20" fill="#e8f3ff" stroke="#77a8d4" class="box"/>
+  <text x="132" y="445" class="tag" fill="#286697">1 · PREFERENZE</text>
+  <text x="132" y="480" class="h">Profilazione</text>
+  <text x="132" y="512" class="body">Crea un profilo di adattamento</text>
+  <text x="132" y="535" class="body">cognitivo, non diagnostico</text>
+  <text x="132" y="568" class="small">Densità di lettura</text>
+  <text x="132" y="590" class="small">Livello di strutturazione</text>
+  <text x="132" y="612" class="small">Supporto visivo · preferenze</text>
+
+  <rect x="455" y="405" width="275" height="235" rx="20" fill="#eaf7f0" stroke="#76b89a" class="box"/>
+  <text x="482" y="445" class="tag" fill="#347d5a">2 · ANALISI</text>
+  <text x="482" y="480" class="h">Analisi del contenuto</text>
+  <text x="482" y="516" class="body">Analizza il testo originale</text>
+  <text x="482" y="542" class="body">senza riscriverlo</text>
+  <text x="482" y="574" class="small">argomenti · concetti · relazioni</text>
+  <text x="482" y="598" class="small">blocchi tematici · tipo di testo</text>
+  <text x="482" y="622" class="small">tema · carico cognitivo</text>
+
+  <rect x="805" y="405" width="315" height="235" rx="20" fill="#fff3df" stroke="#ddb16a" class="box"/>
+  <text x="832" y="445" class="tag" fill="#98631d">3 · ADATTAMENTO</text>
+  <text x="832" y="480" class="h">Trasformazione del testo</text>
+  <text x="832" y="516" class="body">Applica le modalità selezionate</text>
+  <text x="832" y="546" class="small">attenzione · lettura · struttura</text>
+  <text x="832" y="570" class="small">ragionamento numerico</text>
+  <text x="832" y="600" class="small">istruzioni della modalità scelta</text>
+  <text x="832" y="622" class="small">+ regole globali di fedeltà</text>
+
+  <rect x="1195" y="405" width="290" height="235" rx="20" fill="#f3edff" stroke="#a48bd2" class="box"/>
+  <text x="1222" y="445" class="tag" fill="#6746a0">4 · RISULTATO</text>
+  <text x="1222" y="480" class="h">Presentazione finale</text>
+  <text x="1222" y="516" class="body">Contenuto adattato secondo</text>
+  <text x="1222" y="540" class="body">le modalità selezionate</text>
+  <text x="1222" y="576" class="small">Infografica solo per il supporto</text>
+  <text x="1222" y="600" class="small">Attenzione</text>
+
+  <path d="M380 520H455" class="line"/><path d="M730 520H805" class="line"/><path d="M1120 520H1195" class="line"/>
+
+  <rect x="350" y="685" width="850" height="65" rx="16" fill="#f7fafc" stroke="#b7c8d5" stroke-width="1.5"/>
+  <text x="380" y="713" class="tag">INFORMAZIONI CONDIVISE DURANTE IL PROCESSO</text>
+  <text x="380" y="738" class="small">Testo originale · preferenze · analisi · contenuto adattato · risultato visivo</text>
+  <path d="M242 640V665H505V685" class="dash"/><path d="M592 640V685" class="dash"/><path d="M962 640V685" class="dash"/><path d="M1340 640V665H1050V685" class="dash"/>
+
+  <rect x="70" y="835" width="430" height="145" rx="18" fill="#fff" stroke="#b8cbe0" class="box"/>
+  <text x="98" y="872" class="tag">RISULTATO PER LA PERSONA</text>
+  <text x="98" y="904" class="body">Contenuto adattato alle modalità</text>
+  <text x="98" y="932" class="small">selezionate e, per il supporto</text>
+  <text x="98" y="956" class="small">Attenzione, possibile infografica</text>
+  <path d="M1340 640V805H285V835" class="line"/>
+
+  <rect x="585" y="835" width="430" height="145" rx="18" fill="#f7fafc" stroke="#b8cbe0" class="box"/>
+  <text x="613" y="872" class="tag">MONITORAGGIO DEL SERVIZIO</text>
+  <text x="613" y="904" class="body">Misure di leggibilità e costi</text>
+  <text x="613" y="932" class="small">Osserva il funzionamento del servizio;</text>
+  <text x="613" y="956" class="small">non è una fase di trasformazione</text>
+  <path d="M835 265V800H800V835" class="dash"/>
+
+  <rect x="1100" y="835" width="430" height="145" rx="18" fill="#fff" stroke="#b8cbe0" class="box"/>
+  <text x="1128" y="872" class="tag">DOPO IL RISULTATO</text>
+  <text x="1128" y="904" class="body">Feedback facoltativo</text>
+  <text x="1128" y="932" class="small">Eventuale raccolta per la ricerca,</text>
+  <text x="1128" y="956" class="small">solo con consenso e invio del feedback</text>
+  <path d="M1340 640V810H1315V835" class="dash"/>
+</svg>

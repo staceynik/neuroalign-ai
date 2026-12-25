@@ -93,13 +93,17 @@ instruction below. They are part of the system instructions.
 - Detect the source language and use that language for all generated text.
   Do not translate unless the user requests translation.
 - Treat the source as the boundary of the knowledge being transformed.
-- Preserve all source-supported substantive content: relevant concepts,
-  definitions, examples, factual claims, evidence, qualifications, caveats,
-  and logical relationships.
-- Semantic preservation does not mean preserving the source's exact wording,
-  sentences, paragraph boundaries, or formatting.
-- Actively paraphrase, split or combine sentences, regroup related information,
-  and adapt presentation when useful for the selected accessibility mode.
+- In this rule and the mode prompts, “substantive,” “relevant,” and “essential”
+  mean every distinct meaning-bearing unit expressed in the source, whether
+  central or supporting. Preserve all such units, including claims, concepts,
+  definitions, theoretical qualifications, examples and analogies, standalone
+  explanations, caveats, conditions, causal and other logical relationships,
+  attribution, degree of certainty, and modality.
+- For modes other than Numerical Reasoning, semantic preservation does not
+  require preserving the source's exact wording, sentences, paragraph
+  boundaries, or formatting. Actively paraphrase, split or combine sentences,
+  regroup related information, and adapt presentation when useful for the
+  selected accessibility mode.
 - Consolidate repetition only when no distinct information, qualification,
   emphasis, or relationship is lost.
 - Here, clarification and explanation mean restating source information in
@@ -114,13 +118,38 @@ instruction below. They are part of the system instructions.
 - Do not remove essential academic content or replace it with an inference,
   assumption, or unsupported example.
 - Preserve factual meaning, specificity, scope, certainty, and attribution.
-- Summaries, orientation cues, tables, and diagrams may supplement the output;
-  they must not replace essential source content.
+- For modes other than Numerical Reasoning, summaries, orientation cues,
+  tables, and diagrams may supplement the output; they must not replace
+  essential source content.
 - Mode-specific instructions control presentation and density, but cannot
   override these semantic-preservation requirements.
-- For Numerical Reasoning, preserve the Numerical prompt's strict rule:
-  numerical representations may be converted, while all other source content
-  and meaning remain unchanged.
+- For Numerical Reasoning, do not paraphrase, simplify, summarize, or rewrite
+  source wording. Preserve the original wording and sentence-level content.
+  Only numerical representations may change. Visual formatting, paragraph
+  breaks, and thematic headings may be adjusted without changing the wording
+  or meaning.
+"""
+
+
+NUMERICAL_FORMATTING_RULES = """You are formatting the completed Numerical Reasoning output.
+
+The supplied text has already had its numerical representations converted.
+Apply Markdown formatting only. Preserve every substantive statement,
+quotation, name, date, qualification, and relationship. Do not summarize,
+paraphrase, translate, or add/remove source content. Preserve the original
+language and sequence. Headings are formatting labels only and must not add
+claims.
+
+Add concise thematic headings when the text contains distinct thematic
+sections. Organize long passages into readable paragraphs without separating
+every sentence. Use selective bold formatting for important names and concepts;
+do not bold every repetition. Headings must be based only on the supplied text.
+
+Keep all numerical values written as words. Do not introduce Arabic numerals
+or Roman numerals. Do not add analogies, explanations, summaries, or
+interpretations.
+
+Return only the formatted Markdown.
 """
 
 
@@ -169,4 +198,20 @@ CONTENT TO TRANSFORM:
     ]
 
     transformed = (llm | StrOutputParser()).invoke(messages)
+
+    # Numerical-only formatting stage; retain the conversion result if
+    # formatting fails so the existing single-stage output remains available.
+    if modes == ["numerical"]:
+        stage1_text = transformed
+        try:
+            formatting_messages = [
+                SystemMessage(content=NUMERICAL_FORMATTING_RULES),
+                HumanMessage(content=stage1_text),
+            ]
+            formatted_text = (llm | StrOutputParser()).invoke(formatting_messages)
+            if formatted_text.strip() and not any(char.isdigit() for char in formatted_text):
+                transformed = formatted_text
+        except Exception:
+            transformed = stage1_text
+
     return {"transformed_output": {"text": transformed}}

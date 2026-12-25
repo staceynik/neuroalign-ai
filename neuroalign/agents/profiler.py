@@ -62,12 +62,7 @@ MODE_DEFAULTS = {
         "structure_level": "high",
         "visual_support": "very high",
         "tone": "grounded and concrete",
-        "strategies": [
-            "translate every number to real-world analogy",
-            "replace numerical ordering with textual ordering",
-            "group all statistics in a ## Data Summary section as JSON",
-            "add plain-English scale anchors for large numbers",
-        ],
+        "strategies": [],
     },
 }
 

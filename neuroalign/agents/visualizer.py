@@ -114,6 +114,26 @@ DESIGN
 - The result must be a single coherent infographic, not a collage of unrelated
   mini-panels and not a mind-map tree unless that is genuinely the best layout.
 
+FACTUAL SOURCE BOUNDARY — MANDATORY
+- Treat the supplied original source text and adapted content as the exclusive
+  factual sources for the infographic. Use content analysis only as structural
+  guidance; do not treat it as an independent factual source.
+- Do not use external knowledge, prior knowledge, or assumptions to supplement
+  the content.
+- Do not add biographical details, birth or death dates, historical facts,
+  names, events, definitions, or explanations unless explicitly present in the
+  supplied source text or adapted content.
+- Do not infer missing information, even when it is widely known or factually
+  correct.
+- Support every name, date, number, quotation, and factual label with the
+  supplied source text or adapted content.
+- If a potentially useful detail is absent, omit it instead of completing it
+  from general knowledge.
+- Do not invent dates, statistics, timelines, or contextual details to make
+  the infographic appear more complete.
+- Reorganize and visually group the supplied information as needed, but do not
+  expand its factual content.
+
 USER CONTROLS
 Reading density: {controls.get("reading_density", "very low")}
 Structure level: {controls.get("structure_level", "high")}
